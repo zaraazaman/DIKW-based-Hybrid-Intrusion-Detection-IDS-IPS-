@@ -51,3 +51,23 @@ sudo .venv/bin/python src/ips_and_audit.py \
   --samples 10 \
   --allowlist 127.0.0.1 192.168.105.128 192.168.105.1 \
   --live
+```
+
+### 2. Verify hash-chain integrity:
+
+```
+.venv/bin/python src/ips_and_audit.py --verify-log --log-path logs/audit_chain.jsonl
+```
+
+Flush test iptables rules after live testing:
+
+```
+sudo iptables -F
+```
+
+### Safety & Operational Notes
+- Always include loopback (127.0.0.1), host/VM management, and gateway addresses in --allowlist before running --live so active sessions are not blocked[cite: 3].
+
+- AutomatedIPS inserts safe INPUT baseline rules for lo and ESTABLISHED,RELATED connections before adding DROP rules[cite: 3].
+
+- Because class counts in network intrusion datasets are imbalanced, inspect both Weighted F1-Score (overall traffic volume) and Macro F1-Score (equal weight across all classes) when comparing models[cite: 2].
