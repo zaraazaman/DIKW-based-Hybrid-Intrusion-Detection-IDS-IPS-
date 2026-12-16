@@ -1,0 +1,25 @@
+{
+  "hybrid_mode": "RF + PyTorch_MLP + IsolationForest",
+  "anomaly_flagged_test_count": 54444,
+  "mean_final_confidence": 0.9721755913000687,
+  "metrics": {
+    "RandomForest": {
+      "weighted_precision": 0.9984799639791929,
+      "weighted_recall": 0.9983497302443669,
+      "weighted_f1": 0.9983922887390022,
+      "macro_f1": 0.857245046549918
+    },
+    "PyTorch_MLP": {
+      "weighted_precision": 0.9693468816221879,
+      "weighted_recall": 0.9560020628371946,
+      "weighted_f1": 0.9601185230234937,
+      "macro_f1": 0.6394595372184743
+    },
+    "Hybrid_RF_MLP": {
+      "weighted_precision": 0.9962327231905512,
+      "weighted_recall": 0.9952594414471596,
+      "weighted_f1": 0.9955977150106744,
+      "macro_f1": 0.7990948264066351
+    }
+  }
+}

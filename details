@@ -1,0 +1,47 @@
+Loaded 2,830,743 raw rows across 79 columns.
+Dropped 2,867 corrupt/NaN/Inf rows. Remaining clean rows: 2,827,876
+Dropped 307,078 duplicate rows. Remaining: 2,520,798
+
+Class distribution AFTER merging (before balancing):
+  BENIGN                     2,095,057 ( 83.11%)
+  DoS/DDoS                     321,759 ( 12.76%)
+  PortScan                      90,694 (  3.60%)
+  Brute-Force                    9,150 (  0.36%)
+  Web Attack                     2,143 (  0.09%)
+  Bot                            1,948 (  0.08%)
+  Infiltration                      36 (  0.00%)
+  Heartbleed                        11 (  0.00%)
+
+Training class counts BEFORE balancing:
+  BENIGN                     1,676,045
+  Bot                            1,559
+  Brute-Force                    7,320
+  DoS/DDoS                     257,407
+  Heartbleed                         9
+  Infiltration                      29
+  PortScan                      72,555
+  Web Attack                     1,714
+
+Training class counts AFTER balancing ('cap_and_upsample'):
+  BENIGN                        50,000
+  Bot                            1,559
+  Brute-Force                    7,320
+  DoS/DDoS                      50,000
+  Heartbleed                     1,500
+  Infiltration                   1,500
+  PortScan                      50,000
+  Web Attack                     1,714
+  (8 classes in total)
+
+
+
+ips_and_audit.py ==> Load your saved hybrid model bundle (artifacts/hybrid_ids_model.joblib) and run inference on test flows or live/simulated flow rows (producing predicted class, confidence, and IsolationForest anomaly flag).
+
+
+Data: Raw CIC-IDS2017 network flow features (X_test.npy, y_test.npy, cleaned and scaled feature pipeline).
+
+Information: Preprocessed flow representations, class groupings (BENIGN, DoS/DDoS, etc.), and IsolationForest anomaly signals.
+
+Knowledge: Trained models (Random Forest weighted F1 0.9984 / macro F1 0.8572, PyTorch MLP weighted F1 0.9601 / macro F1 0.6395, and Hybrid Ensemble weighted F1 0.9956 / macro F1 0.7991) and confidence/anomaly decision rules.
+
+Wisdom: Automated iptables DROP enforcement with safe baseline rules (lo, ESTABLISHED,RELATED) and allowlists, paired with TamperEvidentAuditLogger SHA-256 hash chaining.
